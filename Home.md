@@ -2,7 +2,7 @@
 
 What is the difference between a relative path and an absolute path?
 
-> _Quelle est la différence entre un chemin relatif et un chemin absolu ?_
+_Quelle est la différence entre un chemin relatif et un chemin absolu ?_
 ---
 
 An *absolute path* is one which includes all path components from the root of the file system. It starts with a leading
