@@ -22,6 +22,7 @@ _courant [working directory](https://en.wikipedia.org/wiki/Working_directory)._
     path/to/file.php
 
 Why is using a relative path generally bad?
+
 _Pourquoi l'utilisation d'un chemin relatif est-elle généralement mauvaise ?_
 ---
 
