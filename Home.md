@@ -1,25 +1,35 @@
 [***TL;DR do what the last section tells you to do***](#what-should-you-do-instead-of-using-a-relative-path)
 
 What is the difference between a relative path and an absolute path?
+_Quelle est la différence entre un chemin relatif et un chemin absolu ?_
 ---
 
 An *absolute path* is one which includes all path components from the root of the file system. It starts with a leading
 `/` on unix-like operating systems, or a drive letter on Windows.
 
+_Un *chemin absolu* est celui qui inclut tous les composants du chemin à partir de la racine du système de fichiers. Cela commence par un leader_
+_`/` sur les systèmes d'exploitation de type Unix ou une lettre de lecteur sous Windows._
     Unix: /full/path/to/file.php
     Windows C:\full\path\to\file.php
 
 A *relative path* is one which does not include all path components, but instead is a reference to the file based on the
 current [working directory](https://en.wikipedia.org/wiki/Working_directory).
 
+
+_Un *chemin relatif* est un chemin qui n'inclut pas tous les composants du chemin, mais qui est plutôt une référence au fichier basée sur le_
+_courant [working directory](https://en.wikipedia.org/wiki/Working_directory)._
     path/to/file.php
 
 Why is using a relative path generally bad?
+_Pourquoi l'utilisation d'un chemin relatif est-elle généralement mauvaise ?_
 ---
 
 Relative paths rely on the current working directory. This is a form of
 [global state](https://softwareengineering.stackexchange.com/a/148109), and as such it should be avoided whenever
 possible.
+_Les chemins relatifs reposent sur le répertoire de travail actuel. Ceci est une forme de_
+_[global state](https://softwareengineering.stackexchange.com/a/148109), et en tant que tel, il devrait être évité chaque fois_
+_possible._
 
 Depending on the structure of your application, the current working directory may not be guaranteed to be constant
 through all code paths that can reach a certain routine. It is also susceptible to change as a result of changes
@@ -27,7 +37,14 @@ external to the code, such as a change in the way that URLs are interpreted by t
 rewriting. Relative paths can also be ambiguous in the context of static analysers, meaning that refactoring tools in
 IDEs can make mistakes and interpret the meaning of the path reference in unexpected ways.
 
+_Selon la structure de votre application, le répertoire de travail actuel peut ne pas être garanti constant_
+_à travers tous les chemins de code pouvant atteindre une certaine routine. Il est également susceptible de changer à la suite de changements_
+_externe au code, comme un changement dans la façon dont les URL sont interprétées par le serveur Web par des mécanismes tels que URL_
+_réécriture. Les chemins relatifs peuvent également être ambigus dans le contexte des analyseurs statiques, ce qui signifie que les outils de refactorisation dans_
+_Les IDE peuvent faire des erreurs et interpréter la signification de la référence de chemin de manière inattendue_
+
 What should you do instead of using a relative path?
+_Que devriez-vous faire au lieu d'utiliser un chemin relatif ?_
 ---
 
 It is often desirable to decouple your application from the true layout of the underlying file system, and reference a
@@ -36,6 +53,13 @@ file with a relative path. In almost all cases, this means that you need to refe
 the [`__DIR__`](http://php.net/manual/en/language.constants.predefined.php) constant that is built in to PHP. This
 constant always contains the full (absolute) path of the current source file, and thus can be used to construct an
 absolute path based on a relative path reference.
+
+_Il est souvent souhaitable de dissocier votre application de la véritable disposition du système de fichiers sous-jacent et de référencer un_
+_fichier avec un chemin relatif. Dans presque tous les cas, cela signifie que vous devez référencer un chemin relatif au_
+_*fichier source actuel*, plutôt que le *répertoire de travail actuel*. Ceci peut être réalisé simplement et sans ambiguïté en utilisant_
+_la constante [`__DIR__`](http://php.net/manual/en/language.constants.predefined.php) intégrée à PHP. Cette_
+_constante contient toujours le chemin complet (absolu) du fichier source actuel, et peut donc être utilisé pour construire un_
+_chemin absolu basé sur une référence de chemin relatif._
 
 ```php
 
@@ -52,6 +76,8 @@ include __DIR__ . '/path/to/file.php';
 Using this technique will allow your code to reference relative resources and so remain decoupled from the underlying
 filesystem layout, while also being unambiguous and not dependent on the global state of the current working directory.
 
+_L'utilisation de cette technique permettra à votre code de référencer des ressources relatives et ainsi de rester découplé du sous-jacent._
+_disposition du système de fichiers, tout en étant sans ambiguïté et ne dépendant pas de l'état global du répertoire de travail actuel._
 
 ---------------------------------
 
