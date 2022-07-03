@@ -45,6 +45,7 @@ _réécriture. Les chemins relatifs peuvent également être ambigus dans le con
 _Les IDE peuvent faire des erreurs et interpréter la signification de la référence de chemin de manière inattendue_
 
 What should you do instead of using a relative path?
+
 _Que devriez-vous faire au lieu d'utiliser un chemin relatif ?_
 ---
 
