@@ -1,6 +1,7 @@
 [***TL;DR do what the last section tells you to do***](#what-should-you-do-instead-of-using-a-relative-path)
 
 What is the difference between a relative path and an absolute path?
+
 _Quelle est la différence entre un chemin relatif et un chemin absolu ?_
 ---
 
